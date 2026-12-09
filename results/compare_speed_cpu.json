@@ -1,0 +1,62 @@
+{
+  "provider": "CPUExecutionProvider",
+  "onnxruntime": "1.32.0",
+  "results": {
+    "YuNet-Multiscale fp16 (3 views)": {
+      "median_ms": 58.0,
+      "p90_ms": 66.8,
+      "iterations": 200,
+      "input": "1536x864",
+      "note": "the whole 3-scale pipeline graph, 1920x1080 frame",
+      "file_mb": 0.38
+    },
+    "YuNet-Multiscale fp32 (3 views)": {
+      "median_ms": 41.86,
+      "p90_ms": 45.99,
+      "iterations": 200,
+      "input": "1536x864",
+      "note": "the whole 3-scale pipeline graph, 1920x1080 frame",
+      "file_mb": 0.68
+    },
+    "YuNet single scale": {
+      "median_ms": 9.55,
+      "p90_ms": 11.96,
+      "iterations": 200,
+      "input": "1024x576",
+      "note": "original-size setting, 1024 px wide",
+      "file_mb": 0.22
+    },
+    "SCRFD-10G (VGA)": {
+      "median_ms": 74.69,
+      "p90_ms": 84.77,
+      "iterations": 200,
+      "input": "640x640",
+      "note": "VGA setting of its published AP, 640 box",
+      "file_mb": 16.14
+    },
+    "SCRFD-10G (original size)": {
+      "median_ms": 104.42,
+      "p90_ms": 125.18,
+      "iterations": 200,
+      "input": "1024x576",
+      "note": "original-size setting, 1024 px wide",
+      "file_mb": 16.14
+    },
+    "CenterFace (original size)": {
+      "median_ms": 116.37,
+      "p90_ms": 138.32,
+      "iterations": 200,
+      "input": "1024x576",
+      "note": "single-scale original-size setting, 1024 px wide",
+      "file_mb": 7.18
+    },
+    "Ultra-Light RFB-640": {
+      "median_ms": 13.72,
+      "p90_ms": 15.4,
+      "iterations": 200,
+      "input": "640x480",
+      "note": "VGA setting of its published AP, fixed 640x480 input",
+      "file_mb": 1.51
+    }
+  }
+}

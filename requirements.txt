@@ -1,0 +1,6 @@
+numpy
+onnxruntime
+opencv-python
+scipy        # eval only
+onnx         # scripts/prepare_yunet_multiscale.py only
+onnxconverter-common  # scripts/prepare_yunet_multiscale.py only

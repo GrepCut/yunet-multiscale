@@ -1,0 +1,33 @@
+{
+  "provider": "CPUExecutionProvider",
+  "onnxruntime": "1.32.0",
+  "frame": "1920x1080 12_Group_Group_12_Group_Group_12_10.jpg",
+  "machine": {
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "cores": 16,
+    "os": "Windows 11",
+    "python": "3.12.10"
+  },
+  "results": {
+    "multiscale_graph_fp16": {
+      "median_ms": 64.21,
+      "p90_ms": 74.05,
+      "iterations": 300
+    },
+    "multiscale_e2e_fp16": {
+      "median_ms": 72.16,
+      "p90_ms": 80.69,
+      "iterations": 300
+    },
+    "multiscale_graph_fp32": {
+      "median_ms": 49.89,
+      "p90_ms": 56.21,
+      "iterations": 300
+    },
+    "multiscale_e2e_fp32": {
+      "median_ms": 54.63,
+      "p90_ms": 65.18,
+      "iterations": 300
+    }
+  }
+}

@@ -1,0 +1,35 @@
+license: mit
+pipeline_tag: object-detection
+library_name: onnx
+tags:
+  - face-detection
+  - yunet
+  - multiscale
+  - lightweight
+  - real-time
+  - scrfd-alternative
+  - onnx
+  - onnxruntime
+  - directml
+datasets:
+  - CUHK-CSE/wider_face
+model-index:
+  - name: YuNet-Multiscale
+    results:
+      - task:
+          type: object-detection
+          name: Face detection
+        dataset:
+          type: CUHK-CSE/wider_face
+          name: WIDER FACE (validation)
+          split: validation
+        metrics:
+          - type: ap
+            name: AP easy
+            value: 90.50
+          - type: ap
+            name: AP medium
+            value: 89.07
+          - type: ap
+            name: AP hard
+            value: 81.36

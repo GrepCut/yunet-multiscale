@@ -61,6 +61,20 @@ The learned weights are the original OpenCV Zoo `face_detection_yunet_2026may` w
 
 All rows use the same evaluator (`eval/evaluate.py`), a port of the official protocol: IoU 0.5, ignore sets, 1000 thresholds, VOC AP. The first row reproduces the OpenCV Zoo table (88.44 / 86.56 / 75.03) within 0.01 AP. The second row uses the same score floor as YuNet-Multiscale, so the gain is not an effect of the lower threshold. Raw results and PR curves are in [`results/`](results/).
 
+### Precision
+
+The cross-view agreement fusion mainly removes false positives. At the same recall, YuNet-Multiscale produces about half as many false detections as single-scale YuNet:
+
+| Recall (WIDER FACE hard) | YuNet-Multiscale precision | YuNet precision | False detections |
+|---:|---:|---:|---|
+| 60% | **97.3%** | 94.5% | 2.7% vs 5.5% |
+| 70% | **91.6%** | 84.2% | 8.4% vs 15.8% |
+| 75% | **84.5%** | 70.7% | 15.5% vs 29.3% |
+
+At 95% precision it finds 65.8% of the faces, compared with 59.1% for YuNet. At the default calibrated threshold of 0.5, precision is 97.1% and recall is 60.8%. The hard setting counts every annotated face, many of them only a few pixels tall, so recall is low for every detector at a strict threshold.
+
+<sub>Read off the hard-setting PR curves in <code>results/</code> (YuNet: conf 0.05 run; the conf 0.3 run gives the same precision). Only the hard setting is shown: in the easy and medium settings, correct detections of harder faces count as false positives, so their precision understates every detector.</sub>
+
 ### Comparison with other face detectors
 
 | Detector | License | Size | Test setting | Easy | Medium | Hard |
